@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pengakuan Ganteng 😎</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e3c72, #2a5298); /* biru denim */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 40px 30px 50px;
+      width: 360px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+      animation: pop 0.8s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 { font-size: 26px; margin-bottom: 16px; }
+    p { font-size: 18px; margin-bottom: 28px; }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 12px 22px rgba(0,0,0,0.3);
+    }
+
+    button:active { transform: scale(0.95); }
+
+    .btn-main {
+      background: #ffd166;
+      color: #333;
+      font-size: 18px;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255,209,102,0.7); }
+      70% { box-shadow: 0 0 0 16px rgba(255,209,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,209,102,0); }
+    }
+
+    .question { display: none; margin-top: 10px; }
+
+    .arena {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      margin-top: 26px;
+    }
+
+    .btn-yes {
+      background: #06d6a0;
+      color: #083d2b;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-yes:hover { transform: scale(1.1) rotate(-2deg); }
+
+    .btn-no {
+      background: #ef476f;
+      color: #fff;
+      position: absolute;
+      top: 120px;
+      left: 110px;
+      z-index: 1;
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      font-size: 20px;
+      animation: tada 1s ease;
+    }
+
+    @keyframes tada {
+      0% { transform: scale(1); }
+      10%,20% { transform: scale(0.9) rotate(-3deg); }
+      30%,50%,70%,90% { transform: scale(1.1) rotate(3deg); }
+      40%,60%,80% { transform: scale(1.1) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Pengakuan Penting 🚨</h1>
+    <p>Ada satu fakta yang harus kamu ketahui...</p>
+
+    <button class="btn-main" id="showBtn">Klik untuk lihat 👀</button>
+
+    <div class="question" id="questionBox">
+      <h1>Apakah aku ganteng? 🤔</h1>
+      <div class="arena" id="arena">
+        <button class="btn-yes" id="yesBtn">Ganteng bangeeeet! 😍</button>
+        <button class="btn-no" id="noBtn">Hakkkk cuih 🤮</button>
+      </div>
+    </div>
+
+    <div class="result" id="result">😎 TERBUKTI! Aku memang ganteng 😎</div>
+  </div>
+
+  <script>
+    const showBtn = document.getElementById('showBtn');
+    const questionBox = document.getElementById('questionBox');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const arena = document.getElementById('arena');
+    const result = document.getElementById('result');
+
+    showBtn.onclick = () => {
+      showBtn.style.display = 'none';
+      questionBox.style.display = 'block';
+    };
+
+    yesBtn.onclick = () => {
+      result.style.display = 'block';
+    };
+
+    noBtn.onclick = () => {
+      const arenaRect = arena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+
+      let x, y, safe = false;
+
+      while (!safe) {
+        x = Math.random() * (arenaRect.width - btnRect.width);
+        y = Math.random() * (arenaRect.height - btnRect.height);
+
+        const future = {
+          left: arenaRect.left + x,
+          right: arenaRect.left + x + btnRect.width,
+          top: arenaRect.top + y,
+          bottom: arenaRect.top + y + btnRect.height
+        };
+
+        const overlap = !(
+          future.right < yesRect.left ||
+          future.left > yesRect.right ||
+          future.bottom < yesRect.top ||
+          future.top > yesRect.bottom
+        );
+
+        if (!overlap) safe = true;
+      }
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    };
+  </script>
+</body>
+</html>
